@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { SettingsProvider } from "@/contexts/SettingsContext";
+import { RecordsProvider } from "@/contexts/RecordsContext";
 import { AppShell } from "@/components/AppShell";
 import { GROUP_NAME } from "@/lib/data";
 
@@ -19,11 +20,13 @@ export default function RootLayout({
     <html lang="zh-TW">
       <body className="font-sans antialiased">
         <SettingsProvider>
-          <AuthProvider>
-            <div className="min-h-screen bg-background">
-              <AppShell>{children}</AppShell>
-            </div>
-          </AuthProvider>
+          <RecordsProvider>
+            <AuthProvider>
+              <div className="min-h-screen bg-background">
+                <AppShell>{children}</AppShell>
+              </div>
+            </AuthProvider>
+          </RecordsProvider>
         </SettingsProvider>
       </body>
     </html>

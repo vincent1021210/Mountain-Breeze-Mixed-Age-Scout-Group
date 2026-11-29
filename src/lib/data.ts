@@ -67,9 +67,13 @@ export const attendanceRecords: AttendanceRecord[] = [];
 
 export const announcements: Announcement[] = [];
 
-export function getDashboardStats(memberList: Member[] = members): DashboardStats {
+export function getDashboardStats(
+  memberList: Member[] = members,
+  activityList: Activity[] = activities,
+  announcementList: Announcement[] = announcements
+): DashboardStats {
   const activeMembers = memberList.filter((m) => m.status === "active").length;
-  const upcomingActivities = activities.filter(
+  const upcomingActivities = activityList.filter(
     (a) => a.status === "upcoming"
   ).length;
   const totalPresent = attendanceRecords.reduce(
@@ -88,7 +92,7 @@ export function getDashboardStats(memberList: Member[] = members): DashboardStat
     activeMembers,
     upcomingActivities,
     attendanceRate,
-    recentAnnouncements: announcements.length,
+    recentAnnouncements: announcementList.length,
   };
 }
 

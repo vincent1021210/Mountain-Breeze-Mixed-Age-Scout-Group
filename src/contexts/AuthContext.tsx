@@ -85,9 +85,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!authUser) return false;
       saveAuth(authUser);
       setUser(authUser);
+      router.replace("/");
       return true;
     },
-    [allMembers]
+    [allMembers, router]
   );
 
   const logout = useCallback(() => {

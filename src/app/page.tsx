@@ -14,11 +14,8 @@ import { Badge } from "@/components/Badge";
 import { ScoutLogo } from "@/components/ScoutLogo";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings } from "@/contexts/SettingsContext";
-import {
-  getDashboardStats,
-  activities,
-  announcements,
-} from "@/lib/data";
+import { useRecords } from "@/contexts/RecordsContext";
+import { getDashboardStats } from "@/lib/data";
 import {
   formatDate,
   formatShortDate,
@@ -29,7 +26,8 @@ import {
 export default function DashboardPage() {
   const { isAdmin } = useAuth();
   const { members } = useSettings();
-  const stats = getDashboardStats(members);
+  const { activities, announcements } = useRecords();
+  const stats = getDashboardStats(members, activities, announcements);
   const upcoming = activities
     .filter((a) => a.status === "upcoming")
     .slice(0, 3);

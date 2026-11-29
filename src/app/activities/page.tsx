@@ -4,14 +4,15 @@ import { useState } from "react";
 import { Plus, MapPin, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/Badge";
-import { activities } from "@/lib/data";
-import type { ActivityStatus } from "@/lib/types";
+import { useRecords } from "@/contexts/RecordsContext";
+import type { ActivityStatus, ActivityType } from "@/lib/types";
 import {
   formatDate,
   getActivityTypeColor,
   getStatusColor,
   getStatusLabel,
 } from "@/lib/utils";
+import { onChineseInvalid, onChineseInput } from "@/lib/form-validity";
 
 const statusFilters: (ActivityStatus | "全部")[] = [
   "全部",
@@ -29,8 +30,12 @@ const statusFilterLabels: Record<string, string> = {
   cancelled: "已取消",
 };
 
+const types: ActivityType[] = ["團集會", "露營", "服務", "訓練", "其他"];
+
 export default function ActivitiesPage() {
+  const { activities, addActivity } = useRecords();
   const [filter, setFilter] = useState<ActivityStatus | "全部">("全部");
+  const [open, setOpen] = useState(false);
 
   const filtered = activities.filter(
     (a) => filter === "全部" || a.status === filter
@@ -46,7 +51,7 @@ export default function ActivitiesPage() {
         title="活動管理"
         description="規劃與管理團集會、露營、服務等活動"
         action={
-          <button className="btn-primary">
+          <button type="button" className="btn-primary" onClick={() => setOpen(true)}>
             <Plus className="h-4 w-4" />
             新增活動
           </button>
@@ -57,6 +62,7 @@ export default function ActivitiesPage() {
         {statusFilters.map((s) => (
           <button
             key={s}
+            type="button"
             onClick={() => setFilter(s)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               filter === s
@@ -79,8 +85,7 @@ export default function ActivitiesPage() {
                 </h3>
                 <p className="mt-1 text-sm text-gray-500">
                   {formatDate(activity.date)}
-                  {activity.endDate &&
-                    ` — ${formatDate(activity.endDate)}`}
+                  {activity.endDate && ` — ${formatDate(activity.endDate)}`}
                 </p>
               </div>
               <Badge className={getStatusColor(activity.status)}>
@@ -115,6 +120,89 @@ export default function ActivitiesPage() {
         <p className="py-8 text-center text-sm text-gray-400">
           目前沒有符合條件的活動
         </p>
+      )}
+
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <form
+            className="w-full max-w-md space-y-3 rounded-xl bg-white p-5 shadow-lg"
+            onInvalid={onChineseInvalid}
+            onInput={onChineseInput}
+            onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              addActivity({
+                title: String(data.get("title") || "").trim(),
+                type: String(data.get("type") || "團集會") as ActivityType,
+                date: String(data.get("date") || ""),
+                location: String(data.get("location") || "").trim(),
+                description: String(data.get("description") || "").trim(),
+                status: "upcoming",
+              });
+              setOpen(false);
+            }}
+          >
+            <h2 className="text-lg font-semibold text-scout-green-dark">
+              新增活動
+            </h2>
+            <label className="block text-sm">
+              <span className="font-medium">活動名稱</span>
+              <input
+                name="title"
+                required
+                className="mt-1 w-full rounded border border-gray-200 px-3 py-2"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="font-medium">類型</span>
+              <select
+                name="type"
+                className="mt-1 w-full rounded border border-gray-200 px-3 py-2"
+              >
+                {types.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm">
+              <span className="font-medium">日期</span>
+              <input
+                name="date"
+                type="date"
+                required
+                className="mt-1 w-full rounded border border-gray-200 px-3 py-2"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="font-medium">地點</span>
+              <input
+                name="location"
+                required
+                className="mt-1 w-full rounded border border-gray-200 px-3 py-2"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="font-medium">說明</span>
+              <textarea
+                name="description"
+                rows={3}
+                className="mt-1 w-full rounded border border-gray-200 px-3 py-2"
+              />
+            </label>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                className="rounded-lg border px-4 py-2 text-sm"
+                onClick={() => setOpen(false)}
+              >
+                取消
+              </button>
+              <button type="submit" className="btn-primary">
+                儲存
+              </button>
+            </div>
+          </form>
+        </div>
       )}
     </div>
   );

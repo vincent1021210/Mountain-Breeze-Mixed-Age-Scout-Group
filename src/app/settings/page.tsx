@@ -13,7 +13,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/Badge";
 import { useSettings } from "@/contexts/SettingsContext";
-import { members as allMembers, GROUP_NAME } from "@/lib/data";
+import { GROUP_NAME } from "@/lib/data";
 import { MEMBER_COLUMN_OPTIONS } from "@/lib/settings";
 import { getRoleColor, getSectionColor } from "@/lib/utils";
 
@@ -23,6 +23,7 @@ export default function SettingsPage() {
     adminIds,
     builtinAdmins,
     members,
+    allMembers,
     setColumnVisible,
     setShowInactive,
     addAdmin,
