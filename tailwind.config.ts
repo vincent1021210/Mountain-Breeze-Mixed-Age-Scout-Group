@@ -1,0 +1,93 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        surface: "#f7fafc",
+        "surface-dim": "#d5dce3",
+        "surface-bright": "#f7fafc",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#eef4f8",
+        "surface-container": "#e6eef4",
+        "surface-container-high": "#dde7ef",
+        "surface-container-highest": "#d4e0ea",
+        "on-surface": "#1a1c1e",
+        "on-surface-variant": "#3d4a55",
+        "inverse-surface": "#2c3136",
+        "inverse-on-surface": "#f0f4f7",
+        outline: "#6b7a86",
+        "outline-variant": "#c5d0d9",
+        "surface-tint": "#157A36",
+        primary: "#1FA64A",
+        "on-primary": "#ffffff",
+        "primary-container": "#157A36",
+        "on-primary-container": "#e8f7ec",
+        "inverse-primary": "#7ad89a",
+        secondary: "#1E7AD4",
+        "on-secondary": "#ffffff",
+        "secondary-container": "#d6e9f8",
+        "on-secondary-container": "#0b4a86",
+        tertiary: "#E31C23",
+        "on-tertiary": "#ffffff",
+        "tertiary-container": "#fde8e8",
+        "on-tertiary-container": "#8f1015",
+        error: "#ba1a1a",
+        "on-error": "#ffffff",
+        "error-container": "#ffdad6",
+        "on-error-container": "#93000a",
+        background: "#f7fafc",
+        "on-background": "#1a1c1e",
+        "surface-variant": "#e6eef4",
+        accent: "#E31C23",
+        scout: {
+          /* 團徽嵐字綠／圈藍／SCOUTS 紅 */
+          green: "#1FA64A",
+          "green-light": "#4ec16f",
+          "green-dark": "#157A36",
+          blue: "#1E7AD4",
+          red: "#E31C23",
+          cream: "#e8f7ec",
+          gold: "#D4A017",
+        },
+      },
+      fontFamily: {
+        sans: [
+          '"Microsoft JhengHei"',
+          '"Noto Sans TC"',
+          "system-ui",
+          "sans-serif",
+        ],
+      },
+      fontSize: {
+        "display-lg": ["32px", { lineHeight: "40px", fontWeight: "700", letterSpacing: "-0.02em" }],
+        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500", letterSpacing: "0.05em" }],
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem",
+        lg: "0.25rem",
+        xl: "0.5rem",
+        "2xl": "0.75rem",
+      },
+      spacing: {
+        gutter: "24px",
+        "container-padding": "32px",
+        "stack-sm": "8px",
+        "stack-md": "16px",
+        "stack-lg": "24px",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

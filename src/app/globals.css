@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    color: #1a1c1e;
+  }
+}
+
+.bg-pattern {
+  background-color: #f7fafc;
+  background-image: radial-gradient(#c5d0d9 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dot-grid {
+  background-color: #f7fafc;
+  background-image: radial-gradient(#c5d0d9 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 208, 217, 0.55);
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl shadow-sm;
+    border: 1px solid rgba(197, 208, 217, 0.4);
+    background-color: #ffffff;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+    background-color: #1fa64a;
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: #157a36;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+    border: 1px solid #c5d0d9;
+    background-color: #ffffff;
+    color: #3d4a55;
+  }
+
+  .btn-secondary:hover {
+    background-color: #eef4f8;
+  }
+
+  .input-field {
+    @apply w-full rounded border border-outline-variant bg-surface px-3 py-2 text-sm text-on-surface transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary;
+  }
+}
+
+/* 團徽配色（確保覆蓋 JIT 快取的舊 scout token） */
+.bg-primary,
+.bg-scout-green {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 166 74 / var(--tw-bg-opacity, 1));
+}
+.bg-scout-green\/10 {
+  background-color: rgb(31 166 74 / 0.1);
+}
+.bg-scout-green\/5 {
+  background-color: rgb(31 166 74 / 0.05);
+}
+.bg-scout-green\/15 {
+  background-color: rgb(31 166 74 / 0.15);
+}
+.hover\:bg-scout-green-dark:hover,
+.hover\:bg-surface-tint:hover {
+  background-color: #157a36;
+}
+.bg-primary-container,
+.bg-surface-tint {
+  background-color: #157a36;
+}
+.text-primary,
+.text-scout-green {
+  --tw-text-opacity: 1;
+  color: rgb(31 166 74 / var(--tw-text-opacity, 1));
+}
+.text-scout-green-dark {
+  --tw-text-opacity: 1;
+  color: rgb(21 122 54 / var(--tw-text-opacity, 1));
+}
+.hover\:text-scout-green-dark:hover {
+  color: #157a36;
+}
+.bg-scout-blue\/15 {
+  background-color: rgb(30 122 212 / 0.15);
+}
+.text-scout-blue {
+  --tw-text-opacity: 1;
+  color: rgb(30 122 212 / var(--tw-text-opacity, 1));
+}
+.bg-scout-red\/15 {
+  background-color: rgb(227 28 35 / 0.15);
+}
+.text-scout-red {
+  --tw-text-opacity: 1;
+  color: rgb(227 28 35 / var(--tw-text-opacity, 1));
+}
+.bg-scout-cream,
+.hover\:bg-scout-cream:hover {
+  background-color: #e8f7ec;
+}
+.bg-background,
+.bg-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(247 250 252 / var(--tw-bg-opacity, 1));
+}
+.focus\:border-primary:focus,
+.focus\:ring-primary:focus {
+  border-color: #1fa64a;
+}
+.focus\:ring-primary:focus {
+  --tw-ring-color: #1fa64a;
+}

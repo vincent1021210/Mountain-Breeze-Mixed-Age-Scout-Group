@@ -1,0 +1,77 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# build artifacts
+*.apk
+.cursor
+debug-*.log
+android/.gradle
+android/local.properties
+android/app/build
+android/build
+android/captures
+
+# 團員個資（身分證、地址、電話）不進公開倉庫
+src/lib/members.generated.json
+members*.csv
+members*.tsv
+tmp-*.csv
+scripts/members-push.tsv
+scripts/members-push.csv
+scripts/apps-script-project/Code.gs
+scripts/push-*.js
+scripts/inject-*.js
+scripts/cdp-*.json
+scripts/push-members.json
+scripts/b64-chunks.json
+scripts/expr-*.js
+scripts/pushMembersToSheet.snippet.gs
+scripts/push-wrap*.js
+scripts/push-part*.js
+scripts/push-mega*.js
+scripts/push-oneshot.js
+scripts/push-assemble.js
+scripts/push-finalize.js
+scripts/expr-chunk-*.js
+scripts/expr-finalize.js
+scripts/inject-push-tsv.b64
+scripts/push-members-b64.txt
+scripts/push-snippet-chunks.json
+scripts/chunk-*.txt
+scripts/code-b64.txt
+scripts/code-for-fill.txt
+scripts/out0.txt
+scripts/push-wraps.json
