@@ -1,26 +1,21 @@
-# 新竹市山嵐複式童軍團 — 團務系統
+# 新竹市山風複式童軍團 — 團務系統
 
-童軍團團務管理系統，提供團員管理、活動規劃、出席紀錄與公告通知等功能。
+**線上使用：** https://vincent1021210.github.io/Mountain-Breeze-Mixed-Age-Scout-Group/
 
-## 功能
+團員管理、活動、出席與公告的團務管理系統。公開網頁不包含團員名冊個資；完整名冊在本機與 Google 試算表。
 
-- **儀表板** — 團務概況總覽、近期活動與公告
-- **團員管理** — 團員資料、旅別、職務、徽章等級
-- **活動管理** — 團集會、露營、服務、訓練活動
-- **出席紀錄** — 各活動出席、缺席、請假統計
-- **公告通知** — 團務公告發布與瀏覽
-
-## 開始使用
+## 本機開發
 
 ```bash
 npm install
 npm run dev
 ```
 
-開啟 [http://localhost:3000](http://localhost:3000) 即可使用。
+開啟 [http://localhost:3000](http://localhost:3000)。
 
 ## 技術
 
 - Next.js 15 + React 19
 - TypeScript
 - Tailwind CSS
+- Capacitor（Android APK）

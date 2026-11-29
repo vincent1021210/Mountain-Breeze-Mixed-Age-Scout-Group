@@ -1,4 +1,5 @@
 import { GROUP_NAME } from "@/lib/data";
+import { withBase } from "@/lib/base-path";
 
 export function ScoutLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const sizes = {
@@ -10,7 +11,7 @@ export function ScoutLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/logo.png"
+      src={withBase("/logo.png")}
       alt="山風複式童軍團團徽"
       className={`${sizes[size]} shrink-0 rounded-full bg-white object-contain`}
     />
