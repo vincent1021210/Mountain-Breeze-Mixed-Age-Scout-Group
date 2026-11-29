@@ -1,6 +1,7 @@
 import type { AuthUser } from "./auth-types";
 import { members } from "./data";
 import { getAdminIdNumbers } from "./permissions";
+import { adminDisplayName } from "./admins";
 import { loadLocalMembers, loadDeletedMembers } from "./settings";
 import type { Member } from "./types";
 
@@ -19,13 +20,13 @@ function findMember(idNumber: string): Member | undefined {
 export function authenticate(idNumber: string): AuthUser | null {
   const normalized = idNumber.trim().toUpperCase();
   const member = findMember(normalized);
-  if (!member) return null;
   const isAdmin = getAdminIdNumbers().includes(normalized);
+  if (!member && !isAdmin) return null;
   return {
-    username: member.id,
-    name: member.name,
-    role: isAdmin ? "管理員" : member.role,
-    idNumber: member.idNumber,
+    username: member?.id ?? `admin-${normalized.toLowerCase()}`,
+    name: member?.name ?? adminDisplayName(normalized),
+    role: isAdmin ? "管理員" : member!.role,
+    idNumber: member?.idNumber ?? normalized,
   };
 }
 

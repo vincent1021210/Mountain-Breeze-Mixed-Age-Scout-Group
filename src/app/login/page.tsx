@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { User, ArrowRight, AlertCircle, UserPlus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings } from "@/contexts/SettingsContext";
 import { AddMemberModal } from "@/components/AddMemberModal";
+import { ScoutLogo } from "@/components/ScoutLogo";
 import { onChineseInvalid, onChineseInput } from "@/lib/form-validity";
 
 export default function LoginPage() {
@@ -32,14 +32,9 @@ export default function LoginPage() {
     <div className="bg-pattern flex min-h-screen items-center justify-center p-4">
       <div className="glass-panel flex w-full max-w-md flex-col items-center rounded-xl p-container-padding shadow-lg">
         <div className="mb-stack-lg flex flex-col items-center text-center">
-          <Image
-            src="/logo.png"
-            alt="山風複式童軍團團徽"
-            width={96}
-            height={96}
-            className="mb-stack-md h-24 w-24 rounded-full bg-white object-contain"
-            priority
-          />
+          <div className="mb-stack-md">
+            <ScoutLogo size="lg" />
+          </div>
           <h1 className="mb-stack-sm text-headline-md font-semibold text-primary">
             山風童軍團團務系統
           </h1>

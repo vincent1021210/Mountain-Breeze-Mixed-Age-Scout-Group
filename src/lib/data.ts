@@ -6,7 +6,7 @@ import type {
   DashboardStats,
 } from "./types";
 import membersData from "./members.generated.json";
-import { ADMIN_ID_NUMBERS } from "./admins";
+import { ADMIN_ID_NUMBERS, adminDisplayName } from "./admins";
 
 export const GROUP_NAME = "新竹市山嵐複式童軍團";
 export const GROUP_MOTTO = "仁、義、禮、智、信";
@@ -15,11 +15,51 @@ const adminSet = new Set(
   ADMIN_ID_NUMBERS.map((id) => id.trim().toUpperCase())
 );
 
-export const members: Member[] = (membersData as Member[]).map((m) =>
+function stubAdminMember(idNumber: string): Member {
+  const id = idNumber.trim().toUpperCase();
+  return {
+    id: `admin-${id.toLowerCase()}`,
+    idNumber: id,
+    name: adminDisplayName(id),
+    birthDate: "",
+    section: "服務團",
+    role: "管理員",
+    patrol: "",
+    phone: "",
+    address: "",
+    email: "",
+    fatherName: "",
+    fatherBirthday: "",
+    fatherPhone: "",
+    fatherLineId: "",
+    fatherOccupation: "",
+    motherName: "",
+    motherBirthday: "",
+    motherPhone: "",
+    motherLineId: "",
+    motherOccupation: "",
+    specialNotes: "",
+    timestamp: "",
+    joinDate: "",
+    badgeLevel: "",
+    status: "active",
+  };
+}
+
+const fromSheet = (membersData as Member[]).map((m) =>
   adminSet.has(m.idNumber.toUpperCase())
     ? { ...m, role: "管理員" as const }
     : m
 );
+
+const presentIds = new Set(fromSheet.map((m) => m.idNumber.toUpperCase()));
+
+export const members: Member[] = [
+  ...fromSheet,
+  ...ADMIN_ID_NUMBERS.filter((id) => !presentIds.has(id.toUpperCase())).map(
+    stubAdminMember
+  ),
+];
 
 export const activities: Activity[] = [];
 
