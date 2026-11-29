@@ -13,7 +13,7 @@ export function ScoutLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
     <img
       src={withBase("/logo.png")}
       alt="山風複式童軍團團徽"
-      className={`${sizes[size]} shrink-0 rounded-full bg-white object-contain`}
+      className={`${sizes[size]} shrink-0 rounded-full border border-scout-green/20 bg-scout-cream object-contain`}
     />
   );
 }

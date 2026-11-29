@@ -18,6 +18,7 @@ import {
 } from "@/lib/auth";
 import { isAdminUser, isAdminOnlyPath } from "@/lib/permissions";
 import { isNativeApp, NATIVE_AUTO_LOGIN_ID } from "@/lib/native";
+import { useSettings } from "@/contexts/SettingsContext";
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -34,12 +35,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
+  const { allMembers, ready } = useSettings();
 
   useEffect(() => {
+    if (!ready) return;
     const stored = loadAuth();
     if (stored) {
       // 依最新名冊重新驗證，同步管理員身分
-      const refreshed = authenticate(stored.idNumber);
+      const refreshed = authenticate(stored.idNumber, allMembers);
       if (refreshed) {
         saveAuth(refreshed);
         setUser(refreshed);
@@ -50,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (isNativeApp()) {
-      const autoUser = authenticate(NATIVE_AUTO_LOGIN_ID);
+      const autoUser = authenticate(NATIVE_AUTO_LOGIN_ID, allMembers);
       if (autoUser) {
         saveAuth(autoUser);
         setUser(autoUser);
@@ -61,27 +64,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setUser(null);
     setLoading(false);
-  }, []);
+  }, [ready, allMembers]);
 
   useEffect(() => {
     if (loading) return;
-    const onLoginPage = pathname === "/login" || pathname === "/login/";
+    const path = (pathname || "/").replace(/\/$/, "") || "/";
+    const onLoginPage = path === "/login";
     if (!user && !onLoginPage) {
       router.replace("/login");
     } else if (user && onLoginPage) {
       router.replace("/");
-    } else if (user && isAdminOnlyPath(pathname) && !isAdminUser(user)) {
+    } else if (user && isAdminOnlyPath(path) && !isAdminUser(user)) {
       router.replace("/");
     }
   }, [user, loading, pathname, router]);
 
-  const login = useCallback((idNumber: string) => {
-    const authUser = authenticate(idNumber);
-    if (!authUser) return false;
-    saveAuth(authUser);
-    setUser(authUser);
-    return true;
-  }, []);
+  const login = useCallback(
+    (idNumber: string) => {
+      const authUser = authenticate(idNumber, allMembers);
+      if (!authUser) return false;
+      saveAuth(authUser);
+      setUser(authUser);
+      return true;
+    },
+    [allMembers]
+  );
 
   const logout = useCallback(() => {
     clearAuth();

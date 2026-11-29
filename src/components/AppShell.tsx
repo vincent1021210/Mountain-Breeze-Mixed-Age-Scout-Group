@@ -7,7 +7,8 @@ import { useAuth } from "@/contexts/AuthContext";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { loading, user } = useAuth();
-  const isLoginPage = pathname === "/login" || pathname === "/login/";
+  const path = (pathname || "/").replace(/\/$/, "") || "/";
+  const isLoginPage = path === "/login";
 
   if (loading) {
     return (

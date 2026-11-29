@@ -13,11 +13,11 @@ import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/Badge";
 import { ScoutLogo } from "@/components/ScoutLogo";
 import { useAuth } from "@/contexts/AuthContext";
+import { useSettings } from "@/contexts/SettingsContext";
 import {
   getDashboardStats,
   activities,
   announcements,
-  members,
 } from "@/lib/data";
 import {
   formatDate,
@@ -28,7 +28,8 @@ import {
 
 export default function DashboardPage() {
   const { isAdmin } = useAuth();
-  const stats = getDashboardStats();
+  const { members } = useSettings();
+  const stats = getDashboardStats(members);
   const upcoming = activities
     .filter((a) => a.status === "upcoming")
     .slice(0, 3);
@@ -122,6 +123,9 @@ export default function DashboardPage() {
             </Link>
           </div>
           <div className="space-y-3">
+            {recentAnnouncements.length === 0 && (
+              <p className="text-sm text-gray-400">目前沒有公告</p>
+            )}
             {recentAnnouncements.map((ann) => (
               <div
                 key={ann.id}

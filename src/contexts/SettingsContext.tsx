@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { ADMIN_ID_NUMBERS } from "@/lib/admins";
-import { members as baseMembers } from "@/lib/data";
+import { members as bundledMembers } from "@/lib/data";
+import { fetchRemoteMembers } from "@/lib/members-api";
 import type { Member } from "@/lib/types";
 import {
   DEFAULT_SETTINGS,
@@ -33,6 +34,7 @@ import type { NewMemberInput } from "@/components/AddMemberModal";
 import { MEMBERS_DATA_VERSION } from "@/lib/members-version";
 
 interface SettingsContextValue {
+  ready: boolean;
   settings: AppSettings;
   extraAdmins: string[];
   builtinAdmins: string[];
@@ -84,6 +86,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [extraAdmins, setExtraAdmins] = useState<string[]>([]);
   const [localMembers, setLocalMembers] = useState<Member[]>([]);
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
+  const [remoteMembers, setRemoteMembers] = useState<Member[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -102,7 +105,22 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setExtraAdmins(loadExtraAdmins());
     setLocalMembers(loadLocalMembers<Member>());
     setDeletedIds(loadDeletedMembers());
-    setReady(true);
+
+    let cancelled = false;
+    fetchRemoteMembers()
+      .then((list) => {
+        if (!cancelled && list.length > 0) setRemoteMembers(list);
+      })
+      .catch(() => {
+        /* 離線或權限不足時改用內建名冊 */
+      })
+      .finally(() => {
+        if (!cancelled) setReady(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const builtinAdmins = useMemo(
@@ -117,10 +135,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const roster = useMemo(() => {
     const deleted = new Set(deletedIds);
-    return mergeMemberLists(baseMembers, localMembers).filter(
+    const base = remoteMembers.length > 0 ? remoteMembers : bundledMembers;
+    return mergeMemberLists(base, localMembers).filter(
       (m) => !deleted.has(m.idNumber.toUpperCase())
     );
-  }, [localMembers, deletedIds]);
+  }, [localMembers, deletedIds, remoteMembers]);
 
   const allMembers = useMemo(
     () => applyAdminRoles(roster, adminIds),
@@ -342,6 +361,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   return (
     <SettingsContext.Provider
       value={{
+        ready,
         settings,
         extraAdmins,
         builtinAdmins,

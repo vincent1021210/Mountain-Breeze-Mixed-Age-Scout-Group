@@ -73,7 +73,7 @@ export function Sidebar() {
             <ScoutLogo size="sm" />
             <div>
               <p className="text-xs font-semibold leading-tight text-scout-green-dark">
-                山嵐童軍團
+                山風童軍團
               </p>
               <p className="text-[10px] text-gray-400">團務系統</p>
             </div>
@@ -89,8 +89,9 @@ export function Sidebar() {
 
         <nav className="flex-1 space-y-1 px-3 py-4">
           {visibleNav.map(({ href, label, icon: Icon }) => {
+            const path = (pathname || "/").replace(/\/$/, "") || "/";
             const active =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
+              href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
             return (
               <Link
                 key={href}

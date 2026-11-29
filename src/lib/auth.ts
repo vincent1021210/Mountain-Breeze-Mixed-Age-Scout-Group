@@ -1,5 +1,5 @@
 import type { AuthUser } from "./auth-types";
-import { members } from "./data";
+import { members as bundledMembers } from "./data";
 import { getAdminIdNumbers } from "./permissions";
 import { adminDisplayName } from "./admins";
 import { loadLocalMembers, loadDeletedMembers } from "./settings";
@@ -8,18 +8,19 @@ import type { Member } from "./types";
 export type { AuthUser };
 export const AUTH_STORAGE_KEY = "scout-auth";
 
-function findMember(idNumber: string): Member | undefined {
+function findMember(idNumber: string, roster?: Member[]): Member | undefined {
   const normalized = idNumber.trim().toUpperCase();
   if (loadDeletedMembers().includes(normalized)) return undefined;
-  const fromBase = members.find((m) => m.idNumber === normalized);
-  if (fromBase) return fromBase;
+  const list = roster && roster.length > 0 ? roster : bundledMembers;
+  const fromRoster = list.find((m) => m.idNumber.toUpperCase() === normalized);
+  if (fromRoster) return fromRoster;
   const local = loadLocalMembers<Member>();
   return local.find((m) => m.idNumber.toUpperCase() === normalized);
 }
 
-export function authenticate(idNumber: string): AuthUser | null {
+export function authenticate(idNumber: string, roster?: Member[]): AuthUser | null {
   const normalized = idNumber.trim().toUpperCase();
-  const member = findMember(normalized);
+  const member = findMember(normalized, roster);
   const isAdmin = getAdminIdNumbers().includes(normalized);
   if (!member && !isAdmin) return null;
   return {

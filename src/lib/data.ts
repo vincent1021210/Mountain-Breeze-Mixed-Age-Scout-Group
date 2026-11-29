@@ -8,7 +8,7 @@ import type {
 import membersData from "./members.generated.json";
 import { ADMIN_ID_NUMBERS, adminDisplayName } from "./admins";
 
-export const GROUP_NAME = "新竹市山嵐複式童軍團";
+export const GROUP_NAME = "新竹市山風複式童軍團";
 export const GROUP_MOTTO = "仁、義、禮、智、信";
 
 const adminSet = new Set(
@@ -67,8 +67,8 @@ export const attendanceRecords: AttendanceRecord[] = [];
 
 export const announcements: Announcement[] = [];
 
-export function getDashboardStats(): DashboardStats {
-  const activeMembers = members.filter((m) => m.status === "active").length;
+export function getDashboardStats(memberList: Member[] = members): DashboardStats {
+  const activeMembers = memberList.filter((m) => m.status === "active").length;
   const upcomingActivities = activities.filter(
     (a) => a.status === "upcoming"
   ).length;
@@ -84,7 +84,7 @@ export function getDashboardStats(): DashboardStats {
     totalExpected > 0 ? Math.round((totalPresent / totalExpected) * 100) : 0;
 
   return {
-    totalMembers: members.length,
+    totalMembers: memberList.length,
     activeMembers,
     upcomingActivities,
     attendanceRate,

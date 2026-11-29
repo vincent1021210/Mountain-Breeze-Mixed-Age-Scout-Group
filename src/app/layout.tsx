@@ -7,7 +7,7 @@ import { GROUP_NAME } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: `${GROUP_NAME} — 團務系統`,
-  description: "新竹市山嵐複式童軍團團務管理系統",
+  description: "新竹市山風複式童軍團團務管理系統",
 };
 
 export default function RootLayout({
@@ -18,13 +18,13 @@ export default function RootLayout({
   return (
     <html lang="zh-TW">
       <body className="font-sans antialiased">
-        <AuthProvider>
-          <SettingsProvider>
+        <SettingsProvider>
+          <AuthProvider>
             <div className="min-h-screen bg-background">
               <AppShell>{children}</AppShell>
             </div>
-          </SettingsProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </SettingsProvider>
       </body>
     </html>
   );
