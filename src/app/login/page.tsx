@@ -98,12 +98,6 @@ export default function LoginPage() {
             <UserPlus className="h-[18px] w-[18px]" />
             註冊
           </button>
-
-          <p className="text-center text-label-md text-on-surface-variant/60">
-            請使用團員身分證字號登入
-            <br />
-            管理員示範：R120122664（李旭豐）
-          </p>
         </form>
       </div>
 
