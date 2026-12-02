@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { User, ArrowRight, AlertCircle, UserPlus, Eye, EyeOff } from "lucide-react";
+import { User, ArrowRight, AlertCircle, UserPlus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings } from "@/contexts/SettingsContext";
 import { AddMemberModal } from "@/components/AddMemberModal";
@@ -65,12 +65,34 @@ export default function LoginPage() {
           )}
 
           <div className="space-y-stack-sm">
-            <label
-              htmlFor="idNumber"
-              className="block text-label-md font-medium tracking-wide text-on-surface"
-            >
-              帳號 (身分證字號)
-            </label>
+            <div className="flex items-center justify-between gap-3">
+              <label
+                htmlFor="idNumber"
+                className="block text-label-md font-medium tracking-wide text-on-surface"
+              >
+                帳號 (身分證字號)
+              </label>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={showIdNumber}
+                onClick={() => setShowIdNumber((open) => !open)}
+                className="flex shrink-0 items-center gap-2 text-label-md text-on-surface-variant"
+              >
+                <span>{showIdNumber ? "顯示" : "隱藏"}</span>
+                <span
+                  className={`relative inline-flex h-6 w-11 rounded-full transition-colors ${
+                    showIdNumber ? "bg-primary" : "bg-outline-variant"
+                  }`}
+                >
+                  <span
+                    className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-[left] ${
+                      showIdNumber ? "left-[1.35rem]" : "left-0.5"
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
             <div className="relative">
               <User className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-outline-variant" />
               <input
@@ -81,21 +103,8 @@ export default function LoginPage() {
                 placeholder="請輸入您的身分證字號"
                 autoComplete="username"
                 required
-                className="w-full rounded border border-outline-variant bg-surface py-2 pl-10 pr-11 text-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded border border-outline-variant bg-surface py-2 pl-10 pr-4 text-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
               />
-              <button
-                type="button"
-                onClick={() => setShowIdNumber((open) => !open)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-outline-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
-                aria-label={showIdNumber ? "隱藏身分證字號" : "顯示身分證字號"}
-                aria-pressed={showIdNumber}
-              >
-                {showIdNumber ? (
-                  <EyeOff className="h-[18px] w-[18px]" />
-                ) : (
-                  <Eye className="h-[18px] w-[18px]" />
-                )}
-              </button>
             </div>
           </div>
 
