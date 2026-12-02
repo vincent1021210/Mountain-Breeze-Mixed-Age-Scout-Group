@@ -13,6 +13,9 @@ export interface Member {
   name: string;
   /** 出生年月日 YYYY-MM-DD */
   birthDate: string;
+  gender: string;
+  nationality: string;
+  troop: string;
   section: MemberSection;
   role: MemberRole;
   patrol: string;

@@ -28,6 +28,9 @@ const emptyForm: NewMemberInput = {
   idNumber: "",
   name: "",
   birthDate: "",
+  gender: "",
+  nationality: "台灣",
+  troop: "",
   section: "童軍",
   role: "團員",
   patrol: "—",
@@ -127,6 +130,18 @@ export function AddMemberModal({
         setError("請輸入出生年月日");
         return;
       }
+      if (!form.gender.trim()) {
+        setError("請選擇性別");
+        return;
+      }
+      if (!form.nationality.trim()) {
+        setError("請填寫國籍");
+        return;
+      }
+      if (!form.troop.trim()) {
+        setError("請填寫團次");
+        return;
+      }
       if (!fatherPhone) {
         setError("請輸入父親電話");
         return;
@@ -164,6 +179,9 @@ export function AddMemberModal({
       name,
       idNumber,
       birthDate: form.birthDate,
+      gender: form.gender.trim(),
+      nationality: form.nationality.trim(),
+      troop: form.troop.trim(),
       address: form.address.trim(),
       fatherName,
       fatherBirthday: form.fatherBirthday,
@@ -256,6 +274,38 @@ export function AddMemberModal({
                     className="input-field"
                   />
                 </Field>
+                <Field label="性別" required>
+                  <select
+                    required
+                    value={form.gender}
+                    onChange={(e) => update("gender", e.target.value)}
+                    className="input-field"
+                  >
+                    <option value="" disabled>
+                      請選擇
+                    </option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                  </select>
+                </Field>
+                <Field label="國籍" required>
+                  <input
+                    required
+                    value={form.nationality}
+                    onChange={(e) => update("nationality", e.target.value)}
+                    className="input-field"
+                    placeholder="台灣"
+                  />
+                </Field>
+                <Field label="團次" required>
+                  <input
+                    required
+                    value={form.troop}
+                    onChange={(e) => update("troop", e.target.value)}
+                    className="input-field"
+                    placeholder="55"
+                  />
+                </Field>
                 <Field label="父親電話" required>
                   <input
                     required
@@ -295,10 +345,40 @@ export function AddMemberModal({
                     className="input-field"
                   />
                 </Field>
+                <Field label="父親生日">
+                  <input
+                    type="date"
+                    value={form.fatherBirthday}
+                    onChange={(e) => update("fatherBirthday", e.target.value)}
+                    className="input-field"
+                  />
+                </Field>
+                <Field label="父親職業">
+                  <input
+                    value={form.fatherOccupation}
+                    onChange={(e) => update("fatherOccupation", e.target.value)}
+                    className="input-field"
+                  />
+                </Field>
                 <Field label="母親名字">
                   <input
                     value={form.motherName}
                     onChange={(e) => update("motherName", e.target.value)}
+                    className="input-field"
+                  />
+                </Field>
+                <Field label="母親生日">
+                  <input
+                    type="date"
+                    value={form.motherBirthday}
+                    onChange={(e) => update("motherBirthday", e.target.value)}
+                    className="input-field"
+                  />
+                </Field>
+                <Field label="母親職業">
+                  <input
+                    value={form.motherOccupation}
+                    onChange={(e) => update("motherOccupation", e.target.value)}
                     className="input-field"
                   />
                 </Field>
@@ -364,6 +444,38 @@ export function AddMemberModal({
                     value={form.birthDate}
                     onChange={(e) => update("birthDate", e.target.value)}
                     className="input-field"
+                  />
+                </Field>
+                <Field label="性別" required>
+                  <select
+                    required
+                    value={form.gender}
+                    onChange={(e) => update("gender", e.target.value)}
+                    className="input-field"
+                  >
+                    <option value="" disabled>
+                      請選擇
+                    </option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                  </select>
+                </Field>
+                <Field label="國籍" required>
+                  <input
+                    required
+                    value={form.nationality}
+                    onChange={(e) => update("nationality", e.target.value)}
+                    className="input-field"
+                    placeholder="台灣"
+                  />
+                </Field>
+                <Field label="團次" required>
+                  <input
+                    required
+                    value={form.troop}
+                    onChange={(e) => update("troop", e.target.value)}
+                    className="input-field"
+                    placeholder="55"
                   />
                 </Field>
                 <Field label="電話">

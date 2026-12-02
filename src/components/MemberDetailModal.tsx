@@ -81,6 +81,9 @@ export function MemberDetailModal({
         motherOccupation: member.motherOccupation ?? "",
         timestamp: member.timestamp ?? "",
         birthDate: member.birthDate ?? "",
+        gender: member.gender ?? "",
+        nationality: member.nationality ?? "",
+        troop: member.troop ?? "",
         fatherName: member.fatherName ?? "",
         motherName: member.motherName ?? "",
         specialNotes: member.specialNotes ?? "",
@@ -113,6 +116,9 @@ export function MemberDetailModal({
     const result = onSave(member!.idNumber, {
       name: form.name.trim(),
       birthDate: form.birthDate,
+      gender: form.gender.trim(),
+      nationality: form.nationality.trim(),
+      troop: form.troop.trim(),
       section: form.section,
       role: isAdmin ? form.role : form.role === "管理員" ? form.role : form.role,
       patrol: form.patrol.trim() || "—",
@@ -354,6 +360,33 @@ export function MemberDetailModal({
                       onChange={(e) => update("birthDate", e.target.value)}
                     />
                   </div>
+                </Field>
+                <Field label="性別">
+                  <select
+                    className="input-field"
+                    value={form.gender}
+                    onChange={(e) => update("gender", e.target.value)}
+                  >
+                    <option value="">未填</option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                  </select>
+                </Field>
+                <Field label="國籍">
+                  <input
+                    className="input-field"
+                    value={form.nationality}
+                    onChange={(e) => update("nationality", e.target.value)}
+                    placeholder="台灣"
+                  />
+                </Field>
+                <Field label="團次">
+                  <input
+                    className="input-field"
+                    value={form.troop}
+                    onChange={(e) => update("troop", e.target.value)}
+                    placeholder="55"
+                  />
                 </Field>
                 <Field label="電話">
                   <div className="relative">
