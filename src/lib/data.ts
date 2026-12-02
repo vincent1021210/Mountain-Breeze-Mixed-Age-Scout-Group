@@ -60,7 +60,7 @@ const presentIds = new Set(fromSheet.map((m) => m.idNumber.toUpperCase()));
 export const members: Member[] = [
   ...fromSheet,
   ...ADMIN_ID_NUMBERS.filter((id) => !presentIds.has(id.toUpperCase())).map(
-    stubAdminMember
+    (id) => stubAdminMember(id)
   ),
 ];
 
