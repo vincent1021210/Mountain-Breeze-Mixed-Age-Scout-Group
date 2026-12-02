@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { User, ArrowRight, AlertCircle, UserPlus } from "lucide-react";
+import { User, ArrowRight, AlertCircle, UserPlus, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings } from "@/contexts/SettingsContext";
 import { AddMemberModal } from "@/components/AddMemberModal";
@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [showIdNumber, setShowIdNumber] = useState(false);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -74,14 +75,27 @@ export default function LoginPage() {
               <User className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-outline-variant" />
               <input
                 id="idNumber"
-                type="text"
+                type={showIdNumber ? "text" : "password"}
                 value={idNumber}
                 onChange={(e) => setIdNumber(e.target.value.toUpperCase())}
                 placeholder="請輸入您的身分證字號"
                 autoComplete="username"
                 required
-                className="w-full rounded border border-outline-variant bg-surface py-2 pl-10 pr-4 text-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded border border-outline-variant bg-surface py-2 pl-10 pr-11 text-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
               />
+              <button
+                type="button"
+                onClick={() => setShowIdNumber((open) => !open)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-outline-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
+                aria-label={showIdNumber ? "隱藏身分證字號" : "顯示身分證字號"}
+                aria-pressed={showIdNumber}
+              >
+                {showIdNumber ? (
+                  <EyeOff className="h-[18px] w-[18px]" />
+                ) : (
+                  <Eye className="h-[18px] w-[18px]" />
+                )}
+              </button>
             </div>
           </div>
 

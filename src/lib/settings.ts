@@ -9,6 +9,9 @@ export type MemberColumnKey =
   | "name"
   | "idNumber"
   | "birthDate"
+  | "gender"
+  | "nationality"
+  | "troop"
   | "phone"
   | "fatherName"
   | "motherName"
@@ -23,6 +26,9 @@ export const MEMBER_COLUMN_OPTIONS: {
   { key: "name", label: "中文姓名", locked: true },
   { key: "idNumber", label: "身分證字號" },
   { key: "birthDate", label: "出生年月日" },
+  { key: "gender", label: "性別" },
+  { key: "nationality", label: "國籍" },
+  { key: "troop", label: "團次" },
   { key: "phone", label: "電話" },
   { key: "fatherName", label: "父親姓名" },
   { key: "motherName", label: "母親姓名" },
@@ -33,13 +39,20 @@ export const MEMBER_COLUMN_OPTIONS: {
 export interface AppSettings {
   visibleColumns: MemberColumnKey[];
   showInactive: boolean;
+  /** 欄位清單版本：升級時補上三項登記新增欄位 */
+  columnSchemaVersion: number;
 }
+
+export const COLUMN_SCHEMA_VERSION = 2;
 
 export const DEFAULT_SETTINGS: AppSettings = {
   visibleColumns: [
     "name",
     "idNumber",
     "birthDate",
+    "gender",
+    "nationality",
+    "troop",
     "phone",
     "fatherName",
     "motherName",
@@ -47,6 +60,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     "section",
   ],
   showInactive: true,
+  columnSchemaVersion: COLUMN_SCHEMA_VERSION,
 };
 
 const VALID_COLUMN_KEYS = new Set(
@@ -68,12 +82,25 @@ export function loadSettings(): AppSettings {
       !filtered.includes("birthDate") ||
       !filtered.includes("fatherName");
 
+    const columns = useDefaults
+      ? DEFAULT_SETTINGS.visibleColumns
+      : (["name", ...filtered.filter((k) => k !== "name")] as MemberColumnKey[]);
+    const schemaVersion = parsed.columnSchemaVersion ?? 1;
+    const migrated =
+      schemaVersion >= COLUMN_SCHEMA_VERSION
+        ? columns
+        : [
+            ...columns,
+            ...(["gender", "nationality", "troop"] as MemberColumnKey[]).filter(
+              (k) => !columns.includes(k)
+            ),
+          ];
+
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
-      visibleColumns: useDefaults
-        ? DEFAULT_SETTINGS.visibleColumns
-        : (["name", ...filtered.filter((k) => k !== "name")] as MemberColumnKey[]),
+      columnSchemaVersion: COLUMN_SCHEMA_VERSION,
+      visibleColumns: migrated,
     };
   } catch {
     return DEFAULT_SETTINGS;

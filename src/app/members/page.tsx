@@ -35,6 +35,9 @@ const columnRenderers: Record<string, (member: Member) => React.ReactNode> = {
     <span className="font-mono text-xs text-gray-600">{m.idNumber}</span>
   ),
   birthDate: (m) => m.birthDate || "—",
+  gender: (m) => m.gender || "—",
+  nationality: (m) => m.nationality || "—",
+  troop: (m) => m.troop || "—",
   phone: (m) => m.phone || "—",
   fatherName: (m) => m.fatherName || "—",
   motherName: (m) => m.motherName || "—",
