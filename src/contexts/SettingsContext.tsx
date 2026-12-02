@@ -9,9 +9,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ADMIN_ID_NUMBERS } from "@/lib/admins";
-import { members as bundledMembers } from "@/lib/data";
-import { fetchRemoteMembers } from "@/lib/members-api";
+import {
+  ADMIN_DISPLAY_NAMES,
+  ADMIN_ID_NUMBERS,
+  REVOKED_ADMIN_IDS,
+  adminDisplayName,
+} from "@/lib/admins";
+import { members as bundledMembers, stubAdminMember } from "@/lib/data";
+import { fetchRemoteAdmins, fetchRemoteMembers } from "@/lib/members-api";
 import type { Member } from "@/lib/types";
 import {
   DEFAULT_SETTINGS,
@@ -87,6 +92,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [localMembers, setLocalMembers] = useState<Member[]>([]);
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
   const [remoteMembers, setRemoteMembers] = useState<Member[]>([]);
+  const [remoteAdmins, setRemoteAdmins] = useState<
+    { name: string; idNumber: string }[]
+  >([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -102,21 +110,38 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
     setSettings(loadSettings());
-    setExtraAdmins(loadExtraAdmins());
+    const revoked = new Set(REVOKED_ADMIN_IDS.map((id) => id.toUpperCase()));
+    const extras = loadExtraAdmins().filter((id) => !revoked.has(id));
+    setExtraAdmins(extras);
+    saveExtraAdmins(extras);
     setLocalMembers(loadLocalMembers<Member>());
     setDeletedIds(loadDeletedMembers());
 
     let cancelled = false;
-    fetchRemoteMembers()
-      .then((list) => {
-        if (!cancelled && list.length > 0) setRemoteMembers(list);
-      })
-      .catch(() => {
-        /* 離線或權限不足時改用內建名冊 */
-      })
-      .finally(() => {
-        if (!cancelled) setReady(true);
-      });
+    (async () => {
+      const [adminsResult, membersResult] = await Promise.allSettled([
+        fetchRemoteAdmins(),
+        fetchRemoteMembers(),
+      ]);
+      if (!cancelled && adminsResult.status === "fulfilled" && adminsResult.value.length > 0) {
+        const revoked = new Set(REVOKED_ADMIN_IDS.map((id) => id.toUpperCase()));
+        setRemoteAdmins(
+          adminsResult.value
+            .filter((a) => !revoked.has(a.idNumber.toUpperCase()))
+            .map((a) => ({
+              idNumber: a.idNumber,
+              name:
+                ADMIN_DISPLAY_NAMES[a.idNumber.toUpperCase()] ||
+                a.name ||
+                adminDisplayName(a.idNumber),
+            }))
+        );
+      }
+      if (!cancelled && membersResult.status === "fulfilled" && membersResult.value.length > 0) {
+        setRemoteMembers(membersResult.value);
+      }
+      if (!cancelled) setReady(true);
+    })();
 
     return () => {
       cancelled = true;
@@ -128,18 +153,43 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  const adminIds = useMemo(
-    () => [...new Set([...builtinAdmins, ...extraAdmins])],
-    [builtinAdmins, extraAdmins]
+  const remoteAdminIds = useMemo(
+    () => remoteAdmins.map((a) => a.idNumber.toUpperCase()),
+    [remoteAdmins]
   );
+
+  const adminIds = useMemo(() => {
+    const revoked = new Set(REVOKED_ADMIN_IDS.map((id) => id.toUpperCase()));
+    return [
+      ...new Set([...builtinAdmins, ...remoteAdminIds, ...extraAdmins]),
+    ].filter((id) => !revoked.has(id));
+  }, [builtinAdmins, extraAdmins, remoteAdminIds]);
 
   const roster = useMemo(() => {
     const deleted = new Set(deletedIds);
     const base = remoteMembers.length > 0 ? remoteMembers : bundledMembers;
-    return mergeMemberLists(base, localMembers).filter(
+    const merged = mergeMemberLists(base, localMembers).filter(
       (m) => !deleted.has(m.idNumber.toUpperCase())
     );
-  }, [localMembers, deletedIds, remoteMembers]);
+    const present = new Set(merged.map((m) => m.idNumber.toUpperCase()));
+    const stubSources = [
+      ...ADMIN_ID_NUMBERS.map((id) => ({
+        idNumber: id.toUpperCase(),
+        name: "",
+      })),
+      ...remoteAdmins,
+    ];
+    const stubs = stubSources
+      .filter((a) => {
+        const id = a.idNumber.toUpperCase();
+        if (present.has(id)) return false;
+        if (REVOKED_ADMIN_IDS.some((x) => x.toUpperCase() === id)) return false;
+        present.add(id);
+        return true;
+      })
+      .map((a) => stubAdminMember(a.idNumber, a.name));
+    return [...merged, ...stubs];
+  }, [localMembers, deletedIds, remoteMembers, remoteAdmins]);
 
   const allMembers = useMemo(
     () => applyAdminRoles(roster, adminIds),

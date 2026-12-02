@@ -9,5 +9,5 @@ export function isNativeApp(): boolean {
   }
 }
 
-/** APK 開啟時自動登入的管理員身分證字號 */
-export const NATIVE_AUTO_LOGIN_ID = "R120122664";
+/** APK 開啟時自動登入的管理員帳號 */
+export const NATIVE_AUTO_LOGIN_ID = "SOS321321";

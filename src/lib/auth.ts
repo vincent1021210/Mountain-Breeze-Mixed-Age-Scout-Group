@@ -18,16 +18,34 @@ function findMember(idNumber: string, roster?: Member[]): Member | undefined {
   return local.find((m) => m.idNumber.toUpperCase() === normalized);
 }
 
-export function authenticate(idNumber: string, roster?: Member[]): AuthUser | null {
+export function authenticate(
+  idNumber: string,
+  roster?: Member[],
+  adminIds?: string[],
+): AuthUser | null {
   const normalized = idNumber.trim().toUpperCase();
+  const admins = (adminIds && adminIds.length > 0
+    ? adminIds
+    : getAdminIdNumbers()
+  ).map((id) => id.trim().toUpperCase());
+  const isAdmin = admins.includes(normalized);
+  // 登入優先以管理員名單判定，不在基本人員資訊也可登入
+  if (isAdmin) {
+    const member = findMember(normalized, roster);
+    return {
+      username: member?.id ?? `admin-${normalized.toLowerCase()}`,
+      name: member?.name ?? adminDisplayName(normalized),
+      role: "管理員",
+      idNumber: member?.idNumber ?? normalized,
+    };
+  }
   const member = findMember(normalized, roster);
-  const isAdmin = getAdminIdNumbers().includes(normalized);
-  if (!member && !isAdmin) return null;
+  if (!member) return null;
   return {
-    username: member?.id ?? `admin-${normalized.toLowerCase()}`,
-    name: member?.name ?? adminDisplayName(normalized),
-    role: isAdmin ? "管理員" : member!.role,
-    idNumber: member?.idNumber ?? normalized,
+    username: member.id,
+    name: member.name,
+    role: member.role,
+    idNumber: member.idNumber,
   };
 }
 

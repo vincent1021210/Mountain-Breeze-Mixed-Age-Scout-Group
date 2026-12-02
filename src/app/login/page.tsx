@@ -7,10 +7,11 @@ import { useSettings } from "@/contexts/SettingsContext";
 import { AddMemberModal } from "@/components/AddMemberModal";
 import { ScoutLogo } from "@/components/ScoutLogo";
 import { onChineseInvalid, onChineseInput } from "@/lib/form-validity";
+import { isValidTaiwanId } from "@/lib/settings";
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const { addMember } = useSettings();
+  const { addMember, ready, adminIds } = useSettings();
   const [idNumber, setIdNumber] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -21,9 +22,15 @@ export default function LoginPage() {
     setError("");
     setSubmitting(true);
 
-    const success = login(idNumber.trim());
+    const trimmed = idNumber.trim();
+    const success = login(trimmed);
     if (!success) {
-      setError("查無此身分證字號，請重新輸入");
+      const isAdminId = adminIds.includes(trimmed.toUpperCase());
+      setError(
+        isAdminId || isValidTaiwanId(trimmed)
+          ? "查無此身分證字號，請重新輸入"
+          : "身分證字號格式不正確，請重新核對",
+      );
       setSubmitting(false);
     }
   }
@@ -80,10 +87,10 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !ready}
             className="mt-stack-md flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-label-md font-medium text-on-primary shadow-sm transition-all duration-200 hover:bg-surface-tint active:scale-[0.98] disabled:opacity-60"
           >
-            {submitting ? "登入中..." : "登入系統"}
+            {!ready ? "載入管理員名單..." : submitting ? "登入中..." : "登入系統"}
             <ArrowRight className="h-[18px] w-[18px]" />
           </button>
 

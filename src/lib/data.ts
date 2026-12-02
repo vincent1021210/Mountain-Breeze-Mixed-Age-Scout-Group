@@ -6,7 +6,7 @@ import type {
   DashboardStats,
 } from "./types";
 import membersData from "./members.generated.json";
-import { ADMIN_ID_NUMBERS, adminDisplayName } from "./admins";
+import { ADMIN_DISPLAY_NAMES, ADMIN_ID_NUMBERS, adminDisplayName } from "./admins";
 
 export const GROUP_NAME = "新竹市山風複式童軍團";
 export const GROUP_MOTTO = "仁、義、禮、智、信";
@@ -15,12 +15,12 @@ const adminSet = new Set(
   ADMIN_ID_NUMBERS.map((id) => id.trim().toUpperCase())
 );
 
-function stubAdminMember(idNumber: string): Member {
+export function stubAdminMember(idNumber: string, name?: string): Member {
   const id = idNumber.trim().toUpperCase();
   return {
     id: `admin-${id.toLowerCase()}`,
     idNumber: id,
-    name: adminDisplayName(id),
+    name: ADMIN_DISPLAY_NAMES[id] || (name || "").trim() || adminDisplayName(id),
     birthDate: "",
     gender: "",
     nationality: "",

@@ -142,6 +142,32 @@ export function saveDeletedMembers(ids: string[]): void {
 }
 
 /** 簡易身分證字號格式：1 英文字母 + 9 數字 */
+/** 戶政身分證檢查碼（字母對應與加權） */
+const TAIWAN_ID_LETTER: Record<string, number> = {
+  A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, G: 16, H: 17, I: 34,
+  J: 18, K: 19, L: 20, M: 21, N: 22, O: 35, P: 23, Q: 24, R: 25,
+  S: 26, T: 27, U: 28, V: 29, W: 32, X: 30, Y: 31, Z: 33,
+};
+
 export function isValidTaiwanId(id: string): boolean {
-  return /^[A-Z][12]\d{8}$/i.test(id.trim());
+  const value = id.trim().toUpperCase();
+  if (!/^[A-Z][12]\d{8}$/.test(value)) return false;
+  const letter = TAIWAN_ID_LETTER[value[0]];
+  if (letter == null) return false;
+  const n1 = Math.floor(letter / 10);
+  const n2 = letter % 10;
+  const digits = value.slice(1).split("").map(Number);
+  const sum =
+    n1 * 1 +
+    n2 * 9 +
+    digits[0] * 8 +
+    digits[1] * 7 +
+    digits[2] * 6 +
+    digits[3] * 5 +
+    digits[4] * 4 +
+    digits[5] * 3 +
+    digits[6] * 2 +
+    digits[7] * 1 +
+    digits[8] * 1;
+  return sum % 10 === 0;
 }

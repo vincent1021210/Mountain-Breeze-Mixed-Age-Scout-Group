@@ -1,5 +1,5 @@
 import type { AuthUser } from "./auth-types";
-import { ADMIN_ID_NUMBERS } from "./admins";
+import { ADMIN_ID_NUMBERS, REVOKED_ADMIN_IDS } from "./admins";
 import { loadExtraAdmins } from "./settings";
 
 export const ADMIN_ONLY_PATHS = [
@@ -9,8 +9,11 @@ export const ADMIN_ONLY_PATHS = [
 ] as const;
 
 export function getAdminIdNumbers(): string[] {
-  const base = ADMIN_ID_NUMBERS.map((id) => id.toUpperCase());
-  const extra = loadExtraAdmins();
+  const revoked = new Set(REVOKED_ADMIN_IDS.map((id) => id.toUpperCase()));
+  const base = ADMIN_ID_NUMBERS.map((id) => id.toUpperCase()).filter(
+    (id) => !revoked.has(id)
+  );
+  const extra = loadExtraAdmins().filter((id) => !revoked.has(id));
   return [...new Set([...base, ...extra])];
 }
 

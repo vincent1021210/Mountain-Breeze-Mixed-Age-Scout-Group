@@ -35,14 +35,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
-  const { allMembers, ready } = useSettings();
+  const { allMembers, ready, adminIds } = useSettings();
 
   useEffect(() => {
     if (!ready) return;
     const stored = loadAuth();
     if (stored) {
       // 依最新名冊重新驗證，同步管理員身分
-      const refreshed = authenticate(stored.idNumber, allMembers);
+      const refreshed = authenticate(stored.idNumber, allMembers, adminIds);
       if (refreshed) {
         saveAuth(refreshed);
         setUser(refreshed);
@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (isNativeApp()) {
-      const autoUser = authenticate(NATIVE_AUTO_LOGIN_ID, allMembers);
+      const autoUser = authenticate(NATIVE_AUTO_LOGIN_ID, allMembers, adminIds);
       if (autoUser) {
         saveAuth(autoUser);
         setUser(autoUser);
@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setUser(null);
     setLoading(false);
-  }, [ready, allMembers]);
+  }, [ready, allMembers, adminIds]);
 
   useEffect(() => {
     if (loading) return;
@@ -81,14 +81,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     (idNumber: string) => {
-      const authUser = authenticate(idNumber, allMembers);
+      const authUser = authenticate(idNumber, allMembers, adminIds);
       if (!authUser) return false;
       saveAuth(authUser);
       setUser(authUser);
       router.replace("/");
       return true;
     },
-    [allMembers, router]
+    [adminIds, allMembers, router]
   );
 
   const logout = useCallback(() => {

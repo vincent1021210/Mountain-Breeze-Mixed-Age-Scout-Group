@@ -74,3 +74,23 @@ export async function fetchRemoteMembers(): Promise<Member[]> {
     .map((row, i) => hydrateRemoteMember(row, i))
     .filter((m): m is Member => m !== null);
 }
+
+export type RemoteAdmin = { name: string; idNumber: string };
+
+export async function fetchRemoteAdmins(): Promise<RemoteAdmin[]> {
+  const res = await fetch(`${MEMBERS_WEBAPP_URL}?action=listAdmins`, {
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) throw new Error(`管理員名單載入失敗（${res.status}）`);
+  const data = (await res.json()) as {
+    ok?: boolean;
+    admins?: { name?: string; idNumber?: string }[];
+  };
+  if (!data.ok || !Array.isArray(data.admins)) return [];
+  return data.admins
+    .map((row) => ({
+      name: String(row.name || "").trim(),
+      idNumber: String(row.idNumber || "").trim().toUpperCase(),
+    }))
+    .filter((row) => Boolean(row.idNumber));
+}
